@@ -1,0 +1,20 @@
+HÄSTENS PORTAL 0.1
+
+1. Packa upp ZIP-filen. Öppna index.html i webbläsaren för att prova.
+2. Efter skolans godkännande: logga in på Netlify, öppna https://app.netlify.com/drop och dra in hela den uppackade mappen (med index.html direkt i mappen).
+3. Öppna länken Netlify ger dig. Testa övningarna innan du delar länken.
+4. För att lägga till övningar: öppna Lärarverktyg, importera JSON, förhandsgranska och exportera content.js. Ersätt content.js i din lokala mapp. Spara alltid en säkerhetskopia.
+5. Öppna samma projekt i Netlify och använd dess manuella deploy/uppladdningsfunktion för att ladda upp hela den uppdaterade mappen. Skapa inte ett nytt projekt för varje uppdatering.
+
+Be ChatGPT skapa en JSON-lista i följande format:
+[{"id":"unikt-id","subject":"NO","title":"Titel","description":"Kort text","type":"quiz","questions":[{"prompt":"Fråga?","options":["Svar A","Svar B"],"correct":0,"explanation":"Förklaring"}]}]
+Ämnen: Matematik, Svenska, Engelska, NO, SO.
+Typer: quiz (correct är nollbaserat), match/memory (pairs: [["Begrepp","Förklaring"]]), cloze (questions: [{"prompt":"Text med ___","answer":"ord","explanation":"Förklaring"}]), sort (items: ["Första","Andra"], prompt: "Instruktion"). Alla övningar har id, subject, title, type. Samma id ersätter tidigare övning vid import.
+
+Begränsningar: Ingen server, inga konton, ingen central resultatinsamling. Lärarverktyget är öppet och kan inte publicera ändringar från webbläsaren. Facit är synligt i källkoden: använd för övning, inte säkra prov. Resultat sparas lokalt i webbläsaren; delade enheter delar resultat. Ingen elevinformation ska läggas in. Lexend används om installerat, annars systemtypsnitt. Skolans IT-policy och godkännande av extern hosting behöver kontrolleras. Inga externa resurser laddas av sidans kod.
+
+VERSION 0.4
+Behåll samtliga filer i samma mapp. Nytt: mattetangentbord, uträkningar med riktiga bråkfält, mjukare design och 32 nya schackproblem i ett eller två drag. Schackställningarna har inga rockadrättigheter eller en passant. Tidigare resultat är kvar, men nya schackproblem har egna ID:n.
+
+VERSION 0.5 – THE ENGLISH ADVENTURE
+Öppna Engelska > Start adventure. Alla 20 avsnitt är valbara. Glosorna kommer från det tidigare arbetshäftet Book Two: Earth (12 ordpar per avsnitt). Övningsmeningar och lästexter är nya. Åtta uppdrag per avsnitt samt en repetitionsfunktion. Framsteg och hästskor sparas lokalt i webbläsaren. Hästskor ges en gång per uppdrag med full poäng; elever kan försöka igen utan att förlora liv. Uppläsning använder webbläsarens talsyntes och tillgängliga röster; textalternativ finns. Lärarens egna ordlistor kan importeras/exporteras och förhandsgranskas lokalt; de publiceras inte automatiskt. För publicering, ladda upp hela den uppackade mappen till befintligt Netlify-projekt. Spara alltid en kopia av föregående version. Inga centrala elevkonton.
