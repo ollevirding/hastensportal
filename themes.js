@@ -60,7 +60,7 @@ function selectTheme(id){if(!owns(id))return false;let old=state.selected;state.
 function purchase(id){const t=catalog.get(id);if(!t||owns(id)||balance()<t.price)return false;const old=state.selected;state.purchases[id]=t.price;state.selected=id;if(!persist()){delete state.purchases[id];state.selected=old;return false}apply();return true}
 const make=(tag,txt,parent,cls)=>el(tag,txt,parent,cls);
 function shop(id=chosen,message=''){
- sync();chosen=catalog.has(id)?id:state.selected;clear();btn('← Startsida',home,app);const head=make('section',undefined,app,'theme-shop-head');
+ sync();chosen=catalog.has(id)?id:state.selected;clear();setPortalNav(null);btn('← Startsida',home,app);const head=make('section',undefined,app,'theme-shop-head');
  const copy=make('div',undefined,head);make('h2','Temabutiken',copy);make('p','Tjäna stjärnor och gör Hästens Portal till din egen.',copy);let wallet=make('div',undefined,head,'theme-wallet-card');make('strong','⭐ '+balance(),wallet);make('span','Stjärnor att använda',wallet);
  if(message){let status=make('p',message,app,'theme-status');status.setAttribute('role','status')}
  const t=catalog.get(chosen),preview=make('section',undefined,app,'theme-feature');const display=make('div',undefined,preview,'theme-preview');setPalette(t,display);display.dataset.previewTheme=t.id;
