@@ -66,3 +66,6 @@ html[data-portal-theme="dark"],html[data-portal-theme="neon"],html[data-portal-t
 @media(max-width:760px){.level-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.subject-area-grid,.level-card-grid{grid-template-columns:minmax(0,1fr);gap:12px}.subject-area-grid>.panel,.level-card-grid>.panel{padding:16px}}
 @media(max-width:390px){.so-grid.so-grid,.english-missions.english-missions{grid-template-columns:minmax(0,1fr)}}
+
+.math-entry{background:var(--theme-soft,#e9e9dc);border:1px solid var(--theme-border,#d7c6ac)}
+.subject-area-grid>.math-entry h3{line-height:1.3}
