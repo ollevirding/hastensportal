@@ -14,21 +14,21 @@ const facts=[
  {title:'Material som leder värme bra',text:'Värmeledning innebär att energi överförs genom ett material eller mellan material som har kontakt. Metaller som koppar, aluminium och järn leder värme bra. Värme kan därför spridas snabbt genom metallen.',example:'Bottnen på en kastrull av metall fördelar värmen till innehållet.'},
  {title:'Material som isolerar',text:'En värmeisolator leder värme dåligt. Den bromsar värmeöverföringen. Trä, kork, plast, ull och skumplast är exempel på material som normalt isolerar bättre än metall. Inget vanligt material stoppar värmeöverföring helt.',example:'Ett handtag av trä eller värmetålig plast bromsar värmen från en varm kastrull.'},
  {title:'Stillastående luft kan isolera',text:'Luft leder värme dåligt när den hålls stilla. Material som ull och skumplast kan fånga små luftfickor, vilket minskar värmeöverföringen. Om luften rör sig mycket kan energi i stället transporteras med luftens rörelse.',example:'En jacka med många små luftfickor hjälper kroppen att behålla värmen.'},
- {title:'Tre sätt som värme kan överföras',text:'Värmeledning sker genom kontakt. Konvektion innebär att värme transporteras med rörlig vätska eller gas. Värmestrålning kan överföra energi utan direkt kontakt, till exempel solljusets strålning som värmer jorden.',example:'Metallsked, stigande varm luft och solsken visar tre olika sätt.'},
+ {title:'Tre sätt som värme kan överföras',text:'Värmeledning sker genom kontakt. Konvektion betyder att värme följer med till exempel luft eller vatten som rör sig. Värmestrålning kan värma något utan att det behöver röra vid värmekällan, till exempel när solen värmer jorden.',example:'Metallsked, stigande varm luft och solsken visar tre olika sätt.'},
  {title:'Varför känns metall kallare?',text:'Metall och trä i samma rum kan ha samma temperatur. När din hand rör vid föremålen leder metallen bort värme från handen snabbare. Då känns metallen kallare trots att föremålen har samma temperatur.',example:'Ett metallben på en stol kan kännas kallare än ett träbord.'},
  {title:'Isolering fungerar åt båda hållen',text:'Isolering bromsar värmeöverföringen oavsett riktning. Om något är varmt hjälper isolering det att svalna långsammare. Om något är kallt hjälper isolering det att värmas upp långsammare.',example:'En isolerad kylväska hjälper till att hålla kylvaror kalla.'}
 ];
 const terms=[
- ['Temperatur','Ett mått på hur varmt eller kallt något är.'],
- ['Värme','Energi som överförs på grund av en temperaturskillnad.'],
- ['Värmeledning','Värmeöverföring genom ett material eller kontakt mellan material.'],
- ['Värmeledare','Ett material som leder värme bra.'],
- ['Värmeisolator','Ett material som leder värme dåligt och bromsar värmeöverföringen.'],
- ['Isolering','Att minska värmeöverföringen mellan något och omgivningen.'],
- ['Konvektion','Värmetransport med rörelser i gas eller vätska.'],
- ['Värmestrålning','Värmeöverföring genom elektromagnetisk strålning.'],
- ['Material','Det som ett föremål är tillverkat av.'],
- ['Temperaturskillnad','Skillnaden mellan två temperaturer.']
+ ['Temperatur','Hur varmt eller kallt något är.'],
+ ['Värme','Energi som går från något varmt till något kallare.'],
+ ['Värmeledning','När värme sprids genom ett material eller mellan saker som rör vid varandra.'],
+ ['Värmeledare','Ett material som värme lätt kan spridas genom, till exempel metall.'],
+ ['Värmeisolator','Ett material som gör att värme sprids långsamt, till exempel ull.'],
+ ['Isolering','Att bromsa värmen så att något håller sig varmt eller kallt längre.'],
+ ['Konvektion','När värme följer med luft eller vatten som rör sig.'],
+ ['Värmestrålning','När värme sprids utan att saker behöver röra vid varandra, till exempel från solen.'],
+ ['Material','Det som en sak är gjord av, till exempel trä eller metall.'],
+ ['Temperaturskillnad','Hur mycket varmare eller kallare något är än något annat.']
 ];
 const basic=[
  ['Åt vilket håll överförs värme av sig självt?','Från det varmare till det kallare.','Från det kallare till det varmare.','Alltid uppåt.','Värme överförs på grund av temperaturskillnaden, från varmare till kallare.'],
