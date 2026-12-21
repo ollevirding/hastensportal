@@ -45,7 +45,26 @@ function makeQ(i,l){if(i>=11)return makeExtraQ(i,l);if(i===10)i=rnd(0,9);let d=r
  case 8:return q(a+'/'+d+' ÷ '+k,frac(a,d*k),['Dela varje bråkdel i '+k+' mindre delar.','Multiplicera nämnaren: '+d+' × '+k+' = '+d*k+'.','Behåll täljaren '+a+': '+a+'/'+d*k+'.',simplifyStep(a,d*k)]);
  default:return q(k+' hästar får vardera '+a+'/'+d+' kg hö. Hur många kg får de tillsammans?',mixed(k*a,d),['Varje häst får '+a+'/'+d+' kg och det finns '+k+' hästar.','Vi ska hitta mängden tillsammans, så vi multiplicerar.',k+' × '+a+' = '+k*a+'. Behåll nämnaren: '+k*a+'/'+d+' kg.',finalFractionStep(k*a,d)],'Multiplicera mängden för en häst med antalet hästar.',null,'kg');
  }}
-function mathWorkedSolution(parent,q){let box=el('div',undefined,parent,'worked-solution');el('h3','Så tänker du',box);let list=el('ol',undefined,box);for(let step of q.steps||[q.h])mathNotation(el('li',undefined,list),step);mathNotation(el('p',undefined,box,'worked-answer'),'Svar: '+q.ans+(q.unit?' '+q.unit:''));return box}
+// Guided mode never uses q.ans or completed solution steps: the pupil supplies the last calculation.
+function mathGuidedSteps(q){
+ const v=(q.p.match(/\d+/g)||[]).map(Number);
+ const [a,b,c,d,e]=v;
+ switch(q.topic){
+ case 0:return ['Förkorta genom att dela täljare och nämnare med '+c+'.','Täljare: '+a+' ÷ '+c+' = ?','Nämnare: '+b+' ÷ '+c+' = ?','Sätt ihop dina två resultat till ett bråk.'];
+ case 1:{let g=gcd(a,b);return ['Hitta största gemensamma delaren. Här kan du dela båda talen med '+g+'.','Täljare: '+a+' ÷ '+g+' = ?','Nämnare: '+b+' ÷ '+g+' = ?','Skriv ditt förkortade bråk.'];}
+ case 2:return [b+'/'+b+' är en hel. Hitta hur många hela gånger '+b+' ryms i '+a+'.',a+' ÷ '+b+' = ? hela, med rest ?','Skriv resten som täljare och '+b+' som nämnare. Förkorta om det går.','Sätt ihop heltalet och bråkdelen.'];
+ case 3:return ['Gör om '+a+' hela till delar: '+a+' × '+c+' = '+a*c+'.','Lägg till bråkdelens '+b+' delar: '+a*c+' + '+b+' = ?','Behåll nämnaren '+c+'. Skriv bråket.'];
+ case 4:return ['Gör om båda bråken till nämnaren '+b*d+'.',a+'/'+b+' = '+a*d+'/'+b*d+' och '+c+'/'+d+' = '+c*b+'/'+b*d+'.','Jämför täljarna '+a*d+' och '+c*b+'. Välj rätt jämförelsetecken.'];
+ case 5:case 6:{let mixedForm=v.length===5,n=mixedForm?a*c+b:a,den=mixedForm?c:b,other=mixedForm?d:c,op=q.topic===5?' + ':' − ';return [...(mixedForm?['Gör om det blandade talet: '+a+' × '+c+' + '+b+' = '+n+', alltså '+n+'/'+den+'.']:[]),'Nämnarna är lika. Behåll '+den+' som nämnare.', 'Räkna täljarna: '+n+op+other+' = ?','Skriv ditt bråk och förkorta om det går.'];}
+ case 7:case 9:return [q.topic===9?'Varje häst får '+b+'/'+c+' kg. Hitta mängden för '+a+' hästar.':'Du har '+a+' grupper med '+b+'/'+c+' i varje.','Multiplicera täljaren: '+a+' × '+b+' = ?','Behåll nämnaren '+c+'. Skriv bråket och förkorta om det går.'];
+ case 8:return ['När du delar ett bråk med ett heltal kan du multiplicera nämnaren med heltalet.','Nämnare: '+b+' × '+c+' = ?','Behåll täljaren '+a+'. Skriv bråket och förkorta om det går.'];
+ case 11:case 12:{let parts=placeParts(b),total=a,op=q.topic===11?' + ':' − ',steps=['Börja med '+a+'. Dela upp '+b+' i '+parts.join(' + ')+'.'];parts.forEach((part,j)=>{let x=q.topic===11?total+part:total-part;steps.push(total+op+part+' = '+(j===parts.length-1?'?':x));total=x});return steps;}
+ case 13:{let parts=placeParts(a);return parts.length>1?['Dela upp '+a+' i '+parts.join(' + ')+' och multiplicera varje del med '+b+'.',...parts.map(part=>part+' × '+b+' = '+part*b),'Addera delprodukterna: '+parts.map(part=>part*b).join(' + ')+' = ?']:['Tänk '+b+' grupper med '+a+' i varje grupp.','Lägg ihop grupperna: '+Array(b).fill(a).join(' + ')+' = ?'];}
+ case 14:{let steps=['Tänk baklänges: vilket tal multiplicerat med '+b+' ger '+a+'?'];let tens=Math.floor(a/b/10)*10;if(tens>0&&a-tens*b>0){steps.push('Dela upp '+a+' i '+tens*b+' + '+(a-tens*b)+'.',tens*b+' ÷ '+b+' = '+tens,(a-tens*b)+' ÷ '+b+' = ?','Addera delarna för att få hela svaret.')}else steps.push('Prova multiplikationstabellen för '+b+': ? × '+b+' = '+a+'.');return steps;}
+ case 15:return q.p.includes('omkrets')?['Omkretsen är sträckan runt hela rektangeln.','Två sidor är '+a+' cm och två sidor är '+b+' cm.',a+' + '+b+' + '+a+' + '+b+' = ? cm.']:['Area är ytan inuti rektangeln.','Multiplicera längden med bredden.',a+' × '+b+' = ? cm².'];
+ default:return [q.h,'Gör den sista uträkningen själv.'];
+ }}
+function mathWorkedSolution(parent,q,guided=false){let box=el('div',undefined,parent,'worked-solution');el('h3','Så tänker du',box);let list=el('ol',undefined,box);for(let step of guided?mathGuidedSteps(q):(q.steps||[q.h]))mathNotation(el('li',undefined,list),step);if(!guided)mathNotation(el('p',undefined,box,'worked-answer'),'Svar: '+q.ans+(q.unit?' '+q.unit:''));else el('p','Räkna ut det som saknas och skriv ditt eget svar.',box,'muted');return box}
 // Render mathematical notation as actual stacked fractions, without external libraries.
 function mathNotation(parent,value){parent.replaceChildren();let text=String(value);let re=/(\d+)\s*\/\s*(\d+)/g,last=0;for(let m of text.matchAll(re)){parent.append(document.createTextNode(text.slice(last,m.index)));let f=el('span',undefined,parent,'math-fraction');el('span',m[1],f);el('span',m[2],f);last=m.index+m[0].length}parent.append(document.createTextNode(text.slice(last)))}
 function mathEditor(parent,comparison,wholeOnly=false){
@@ -85,7 +104,7 @@ function mathRun(i,l){
  el('p','Tryck Enter för att fortsätta',dialog,'muted math-dialog-hint');dialog.showModal();nextButton.focus({preventScroll:true});
  }
  let hint,reveal;let check=btn(test?'Spara svar':'Rätta',()=>{if(locked||!inp.value.trim())return;let answer=norm(inp.value),ok=correctMath(answer,q);tries++;if(test){if(ok)score++;review.push({q,answer,ok});complete();next();return}if(ok){if(tries===1)score++;feedback.textContent='Rätt!';feedback.className='good';complete('correct')}else{feedback.textContent='Inte riktigt. Försök igen! Skriv i den form som efterfrågas.';feedback.className='bad'}},controls,'primary');inp.onkeydown=()=>{if(locked)nextButton?.click();else check.click()};
- if(!test){hint=btn('Ledtråd',()=>{if(locked)return;feedback.textContent=q.h;feedback.className='notice'},controls);reveal=btn('Visa lösning',()=>{if(locked)return;mathNotation(feedback,'Svar: '+q.ans+'. '+q.h);feedback.className='notice';complete('solution')},controls);if(l===0)el('p',q.h,p,'muted')}
+ if(!test){hint=btn('Ledtråd',()=>{if(locked)return;feedback.textContent=q.h;feedback.className='notice'},controls);reveal=btn('Visa lösning',()=>{if(locked)return;let dialog=el('dialog',undefined,p,'math-answer-dialog math-solution-dialog');dialog.setAttribute('aria-label','Lösningshjälp');el('h2','Så kan du tänka',dialog);mathWorkedSolution(dialog,q,true);let back=btn('Tillbaka till uppgiften',()=>dialog.close(),dialog,'primary');dialog.addEventListener('close',()=>{dialog.remove();inp.focus()},{once:true});back.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();if(!e.repeat)back.click()}};dialog.showModal();back.focus({preventScroll:true})},controls);if(l===0)el('p',q.h,p,'muted')}
  mathScratch(p);inp.focus();
  }render()
 }
