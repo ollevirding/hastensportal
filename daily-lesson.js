@@ -5,8 +5,13 @@
 window.PORTAL_DAILY_LESSONS = {
   "Matematik": null,
   "Svenska": null,
-  "Engelska": null,
+  "Engelska": {title:"Avatar – säsong 2, avsnitt 7: Zuko Alone", instructions:"Idag arbetar vi med avsnitt 7, Zuko Alone.\n\n1. Öppna avsnitt 7 i English Adventure.\n2. Träna avsnittets glosor och arbeta med uppdragen.", englishEpisode:7},
   "NO": null,
   "SO": null,
   "Schack": null
 };
+
+// Lärarstyrd lista, avsnittsnummer (1–20). Lägg till nya nummer när Anna vill låsa upp fler.
+// Dagens lektion och listan uppdateras tillsammans när en ny Avatar-lektion planeras.
+window.PORTAL_ENGLISH_UNLOCKED_EPISODES = [7];
+window.portalEnglishEpisodeUnlocked = number => Number.isInteger(number) && number>=1 && number<=20 && Array.isArray(window.PORTAL_ENGLISH_UNLOCKED_EPISODES) && window.PORTAL_ENGLISH_UNLOCKED_EPISODES.includes(number);
