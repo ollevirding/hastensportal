@@ -47,3 +47,12 @@ html[data-portal-theme="dark"],html[data-portal-theme="neon"],html[data-portal-t
   /* On nearly-black themes, a brighter surface is easier to distinguish. */
   html:is([data-portal-theme="dark"],[data-portal-theme="neon"],[data-portal-theme="blue-neon"],[data-portal-theme="retro"],[data-portal-theme="night"],[data-portal-theme="halloween"],[data-portal-theme="galaxy"],[data-portal-theme="gold"]) :is(button,input[type="button"],input[type="submit"],[role="button"]):not(:disabled):not([aria-disabled="true"]):hover{filter:brightness(1.25)}
 }
+
+/* Subtle hover zoom; independent scale preserves existing lift animations. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference){
+  :is(button,input[type="button"],input[type="submit"],[role="button"]):not(:disabled):not([aria-disabled="true"]){
+    transition:background .15s ease,transform .16s ease,box-shadow .16s ease,filter .15s ease,scale .15s ease;
+  }
+  :is(button,input[type="button"],input[type="submit"],[role="button"]):not(:disabled):not([aria-disabled="true"]):hover{scale:1.02}
+  :is(button,input[type="button"],input[type="submit"],[role="button"]):not(:disabled):not([aria-disabled="true"]):hover:active{scale:1.005}
+}
