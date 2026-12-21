@@ -56,3 +56,13 @@ html[data-portal-theme="dark"],html[data-portal-theme="neon"],html[data-portal-t
   :is(button,input[type="button"],input[type="submit"],[role="button"]):not(:disabled):not([aria-disabled="true"]):hover{scale:1.02}
   :is(button,input[type="button"],input[type="submit"],[role="button"]):not(:disabled):not([aria-disabled="true"]):hover:active{scale:1.005}
 }
+
+/* Responsive overview cards; never applied to question, lesson or editor layouts. */
+.subject-area-grid,.level-card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin:20px 0;align-items:stretch}
+.subject-area-grid>.panel,.level-card-grid>.panel{margin:0;min-width:0;padding:22px;display:flex;flex-direction:column;overflow-wrap:anywhere}
+.subject-area-grid>.panel>button:last-child,.level-card-grid>.panel>button:last-child{margin-top:auto;align-self:stretch}
+.subject-area-grid>.panel h2,.subject-area-grid>.panel h3,.level-card-grid>.panel h3{margin-top:0}
+.level-card-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:760px){.level-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.subject-area-grid,.level-card-grid{grid-template-columns:minmax(0,1fr);gap:12px}.subject-area-grid>.panel,.level-card-grid>.panel{padding:16px}}
+@media(max-width:390px){.so-grid.so-grid,.english-missions.english-missions{grid-template-columns:minmax(0,1fr)}}
