@@ -260,3 +260,32 @@ html[data-portal-theme="original"] #app .portal-daily-lesson[data-subject]{
  background:linear-gradient(145deg,var(--subject-fill),var(--theme-surface));
  border:2px solid var(--subject-edge);
 }
+
+/* Carry the active subject palette into every ordinary control in its views.
+   Keep semantic feedback, chess pieces/squares and purchased themes independent. */
+html[data-portal-theme="original"] #app[data-subject]{
+ --subject-control-shade:color-mix(in srgb,var(--subject-fill) 74%,var(--subject-edge));
+ --subject-card-shade:color-mix(in srgb,var(--subject-fill) 56%,var(--theme-surface));
+}
+html[data-portal-theme="original"] #app[data-subject] :is(button,input[type="button"],input[type="submit"],[role="button"]):not(.chess-cell,.good,.bad,.blog-danger,.english-node.complete){
+ background-color:var(--subject-fill)!important;
+ border-color:var(--subject-edge)!important;
+ color:var(--theme-ink);
+ background-image:linear-gradient(180deg,rgba(255,255,255,.16),rgba(0,0,0,.045))!important;
+}
+html[data-portal-theme="original"] #app[data-subject] :is(button.primary,button.english-primary,button.blog-primary,.math-answer-dialog .primary,.math-keys button[aria-pressed=true],button.blog-tab[aria-pressed=true]):not(.good,.bad,.blog-danger,.english-node.complete){
+ background-color:var(--subject-control-shade)!important;
+ color:var(--theme-ink);
+}
+html[data-portal-theme="original"] #app[data-subject] .subject-area-grid>.panel,
+html[data-portal-theme="original"] #app[data-subject] :is(.no-entry,.so-entry,.math-entry,.blog-entry,.so-hero,.no-hero,.english-hero,.blog-hero,.daily-card){
+ background:linear-gradient(145deg,var(--subject-fill),var(--subject-card-shade));
+ border-color:var(--subject-edge);
+}
+html[data-portal-theme="original"] #app[data-subject] .level-card-grid>.panel{
+ background:linear-gradient(145deg,var(--subject-card-shade),var(--theme-surface));
+ border:1px solid var(--subject-edge);
+}
+html[data-portal-theme="original"] #app[data-subject] :is(button,[role="button"])[aria-pressed="true"]:not(.chess-cell){
+ outline:2px solid var(--subject-edge);outline-offset:2px;
+}
