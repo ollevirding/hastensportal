@@ -62,6 +62,30 @@ const materials=[
  ['Koppar',true,'Koppar är en mycket god värmeledare.'],['Aluminium',true,'Aluminium leder värme bra.'],['Järn',true,'Järn leder värme bättre än vanliga isolatorer.'],['Stål',true,'Stål leder värme bättre än till exempel trä och ull.'],['Mässing',true,'Mässing är en metallblandning som leder värme relativt bra.'],
  ['Torrt trä',false,'Torrt trä leder värme dåligt jämfört med metall.'],['Kork',false,'Kork innehåller många små luftfickor.'],['Ull',false,'Ull fångar stillastående luft som bromsar värmeöverföringen.'],['Skumplast',false,'Skumplast innehåller små luftfickor.'],['Vanlig plast',false,'Många vanliga plaster leder värme sämre än metall.']
 ];
+
+// Original AI-generated teaching photos; no external image requests.
+const noPhotos=[
+ 'Mugg på ett bord','Kopparplåt','Aluminiumplåt','Korkbit',
+ 'Stickad ulltröja','Metallsked och träsked','Kastrull på en spis','Kastrull med trähandtag',
+ 'Kylväska','Skumplast','Vinterjacka','Solbelyst trädgård',
+ 'Termometer','Träbit','Stålskruvar','Matlåda av plast'
+];
+const materialPhotos={'Koppar':1,'Aluminium':2,'Stål':14,'Torrt trä':13,'Kork':3,'Ull':4,'Skumplast':9,'Vanlig plast':15};
+const termPhotos={'Temperatur':12,'Material':13};
+const quizPhotos=[
+ [basic[4][0],4],[basic[8][0],12],
+ [advanced[0][0],5],[advanced[1][0],6],[advanced[2][0],7],
+ [advanced[3][0],8],[advanced[4][0],9],[advanced[5][0],0],[advanced[7][0],10],
+ [advanced[9][0],11],[advanced[10][0],10]
+];
+const quizPhotoMap=new Map(quizPhotos);
+function questionPhoto(parent,id){
+ if(!Number.isInteger(id)||id<0||id>=noPhotos.length)return;
+ let img=make('div',undefined,parent,'no-question-photo');
+ img.style.backgroundPosition=(id%4)*100/3+'% '+Math.floor(id/4)*100/3+'%';
+ img.setAttribute('role','img');img.setAttribute('aria-label',noPhotos[id]);
+}
+
 function noHome(){back('NO',()=>subject('NO'));let p=panel();p.classList.add('no-hero');make('h2',topic,p);make('p','Vilka material leder värme? Vilka bromsar den? Här utforskar du hur materialens egenskaper påverkar värmeöverföring.',p);
 let g=make('div',undefined,app,'so-grid no-grid');for(const [title,desc,icon,fn]of [['Läs och lär','Korta faktatexter och vardagliga exempel.','📖',readFacts],['Begreppsträning','Lär dig viktiga begrepp.','🧩',()=>levelMenu('terms')],['Sortera materialen','Vilka material leder värme bra eller dåligt?','⚖️',()=>levelMenu('materials')],['Kunskapsfrågor','Träna, utveckla och testa dina kunskaper.','⭐',()=>levelMenu('quiz')]]){let b=button(undefined,fn,g,'so-card');make('span',icon,b,'so-card-icon');make('strong',title,b);make('small',desc,b)}}
 function readFacts(){back(topic,noHome);make('h2','Läs och lär');let flow=panel();flow.classList.add('no-flow');make('h3','Värme överförs från varmare till kallare',flow);let diagram=make('div',undefined,flow,'no-flow-diagram');make('div','Varmare',diagram,'no-warm');make('span','→',diagram,'no-flow-arrow');make('div','Kallare',diagram,'no-cold');make('p','Temperaturskillnaden driver överföringen av energi.',flow,'muted');
@@ -71,14 +95,14 @@ function readFacts(){back(topic,noHome);make('h2','Läs och lär');let flow=pane
 const kindName={terms:'Begreppsträning',materials:'Sortera materialen',quiz:'Kunskapsfrågor'};
 function levelMenu(kind){back(topic,noHome);make('h2',kindName[kind]);make('p','Klara minst 8 av 10 rätt på första försöket för att låsa upp nästa nivå.');levels.forEach((name,l)=>{let p=panel(),open=available(kind,l);make('h3',(passed(kind,l)?'⭐ ':open?'':'🔒 ')+name,p);make('p',l===0?'Grundläggande frågor med förklaringar.':l===1?'Fördjupning och vardagliga exempel.':'Blandade uppgifter. Du får återkoppling efter testet.',p);let old=results[key(kind,l)];if(old)make('p','Bäst: '+old.score+'/10',p,'muted');let b=button(open?(passed(kind,l)?'Öva igen':'Börja '+name.toLowerCase()):'Klara '+levels[l-1]+' först',()=>round(kind,l),p,'primary');b.disabled=!open})}
 function questionSet(kind,l){
- if(kind==='materials')return shuffle(materials).map(([m,lead,why])=>({prompt:'Vilken grupp hör '+m.toLowerCase()+' till?',answer:lead?'Värmeledare – leder värme bra':'Värmeisolator – leder värme dåligt',options:['Värmeledare – leder värme bra','Värmeisolator – leder värme dåligt'],why,hint:'Tänk på om materialet är metall eller isolerar bättre än metall.'}));
- if(kind==='terms')return shuffle(terms).map(([term,def])=>{let reverse=l===1||l===2&&Math.random()<.5;let answer=reverse?term:def,pool=terms.map(t=>t[reverse?0:1]);return {prompt:reverse?'Vilket begrepp passar? '+def:'Vad betyder '+term.toLowerCase()+'?',answer,options:shuffle([answer,...shuffle(pool.filter(x=>x!==answer)).slice(0,3)]),why:term+': '+def,hint:'Läs frågan och jämför begreppen med förklaringarna.'}});
- let pool=l===0?basic:l===1?advanced:[...basic,...advanced];return shuffle(pool).slice(0,10).map(([prompt,answer,a,b,why])=>({prompt,answer,options:shuffle([answer,a,b]),why,hint:'Tänk på hur värme överförs och vilka material som bromsar den.'}))
+ if(kind==='materials')return shuffle(materials).map(([m,lead,why])=>({prompt:'Vilken grupp hör '+m.toLowerCase()+' till?',photo:materialPhotos[m],answer:lead?'Värmeledare – leder värme bra':'Värmeisolator – leder värme dåligt',options:['Värmeledare – leder värme bra','Värmeisolator – leder värme dåligt'],why,hint:'Tänk på om materialet är metall eller isolerar bättre än metall.'}));
+ if(kind==='terms')return shuffle(terms).map(([term,def])=>{let reverse=l===1||l===2&&Math.random()<.5;let answer=reverse?term:def,pool=terms.map(t=>t[reverse?0:1]);return {prompt:reverse?'Vilket begrepp passar? '+def:'Vad betyder '+term.toLowerCase()+'?',photo:reverse?undefined:termPhotos[term],answer,options:shuffle([answer,...shuffle(pool.filter(x=>x!==answer)).slice(0,3)]),why:term+': '+def,hint:'Läs frågan och jämför begreppen med förklaringarna.'}});
+ let pool=l===0?basic:l===1?advanced:[...basic,...advanced];return shuffle(pool).slice(0,10).map(([prompt,answer,a,b,why])=>({prompt,photo:quizPhotoMap.get(prompt),answer,options:shuffle([answer,a,b]),why,hint:'Tänk på hur värme överförs och vilka material som bromsar den.'}))
 }
 function popup(parent,ok,q,last,next){let dialog=make('dialog',undefined,parent,'math-answer-dialog so-next-dialog');dialog.setAttribute('aria-labelledby','no-popup-title');dialog.addEventListener('cancel',e=>e.preventDefault());make('div',ok?'✓':'✎',dialog,'math-dialog-symbol'+(ok?'':' solution'));let h=make('h2',ok?'Rätt!':'Rätt svar',dialog);h.id='no-popup-title';make('p',q.answer,dialog,'so-next-answer');make('p',q.why,dialog);let moved=false;let b=button(last?'Visa resultat':'Nästa →',()=>{if(moved)return;moved=true;if(dialog.open)dialog.close();dialog.remove();next()},dialog,'primary');b.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();if(!e.repeat)b.click()}};make('p','Tryck Enter för att fortsätta',dialog,'muted math-dialog-hint');dialog.showModal();b.focus({preventScroll:true})}
 function round(kind,l){if(!available(kind,l)){levelMenu(kind);return}let qList=questionSet(kind,l),i=0,score=0,review=[];
  function finish(){save({id:key(kind,l),title:topic+' – '+kindName[kind]+' – '+levels[l]},score,10);back('Nivåer',()=>levelMenu(kind));let p=panel();make('h2',score>=8?'⭐ Nivån är avklarad!':'Bra kämpat!',p);make('h3',score+' av 10 rätt på första försöket',p);make('p',score>=8?(l<2?'Du har låst upp '+levels[l+1]+'.':'Du har klarat alla nivåer.'):'8 rätt krävs för nästa nivå.',p);if(window.portalLastStarGain>0)make('p','⭐ +'+window.portalLastStarGain+' stjärnor!',p,'good');let a=make('div',undefined,p,'actions');if(score>=8&&l<2)button('Nästa nivå',()=>round(kind,l+1),a,'primary');button('Öva igen',()=>round(kind,l),a);if(l===2){make('h3','Gå igenom dina svar',p);for(let r of review){let item=make('div',undefined,p,'so-review');make('p',r.q.prompt,item);make('p','Ditt svar: '+r.answer,item,r.ok?'good':'bad');if(!r.ok)make('p','Rätt svar: '+r.q.answer,item);make('p',r.q.why,item,'muted')}}}
- function render(){back('Nivåer',()=>levelMenu(kind));let p=panel(),q=qList[i];make('h2',kindName[kind]+' – '+levels[l],p);make('p','Fråga '+(i+1)+' av 10'+(l===2?'':' · '+score+' rätt'),p,'muted');let bar=make('div',undefined,p,'progress');make('span',undefined,bar).style.width=i*10+'%';make('h3',q.prompt,p);let g=make('div',undefined,p,'choices'),feedback=make('p','',p,'so-feedback');feedback.setAttribute('role','status');let locked=false,missed=false,choices=[],advanced=false;
+ function render(){back('Nivåer',()=>levelMenu(kind));let p=panel(),q=qList[i];make('h2',kindName[kind]+' – '+levels[l],p);make('p','Fråga '+(i+1)+' av 10'+(l===2?'':' · '+score+' rätt'),p,'muted');let bar=make('div',undefined,p,'progress');make('span',undefined,bar).style.width=i*10+'%';make('h3',q.prompt,p);questionPhoto(p,q.photo);let g=make('div',undefined,p,'choices'),feedback=make('p','',p,'so-feedback');feedback.setAttribute('role','status');let locked=false,missed=false,choices=[],advanced=false;
  function advance(){if(advanced)return;advanced=true;if(++i===qList.length)finish();else render()}
  function complete(ok){locked=true;choices.forEach(b=>b.disabled=true);for(let b of controls.querySelectorAll('button'))b.disabled=true;popup(p,ok,q,i===qList.length-1,advance)}
  for(const val of q.options){choices.push(button(val,()=>{if(locked)return;let ok=val===q.answer;if(l===2){locked=true;if(ok)score++;review.push({q,answer:val,ok});advance();return}if(!ok){missed=true;feedback.textContent='Inte riktigt. Försök igen!';feedback.className='so-feedback bad';return}if(!missed)score++;complete(true)},g))}
