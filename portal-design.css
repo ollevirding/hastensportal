@@ -1,0 +1,65 @@
+/* Hästens Portal – softer surfaces, typography and subtly shaded controls. */
+:root{
+ --portal-heading-font:"Palatino Linotype", "Book Antiqua", Georgia, serif;
+ --portal-soft-shadow:0 6px 18px rgba(67,49,32,.10),0 1px 5px rgba(67,49,32,.06);
+ --portal-button-shadow:0 3px 9px rgba(67,49,32,.10);
+ --portal-hover-shadow:0 6px 14px rgba(67,49,32,.13);
+ --portal-press-shadow:0 1px 4px rgba(67,49,32,.12);
+ --portal-button-gradient:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.045) 100%);
+}
+html:is([data-portal-theme="dark"],[data-portal-theme="night"],[data-portal-theme="galaxy"],[data-portal-theme="halloween"],[data-portal-theme="retro"],[data-portal-theme="gold"],[data-portal-theme="neon"],[data-portal-theme="blue-neon"]){
+ --portal-soft-shadow:0 7px 22px rgba(0,0,0,.30),0 1px 5px rgba(0,0,0,.20);
+ --portal-button-shadow:0 3px 9px rgba(0,0,0,.24);
+ --portal-hover-shadow:0 6px 14px rgba(0,0,0,.30);
+ --portal-press-shadow:0 1px 4px rgba(0,0,0,.25);
+}
+html:is([data-portal-theme="neon"],[data-portal-theme="blue-neon"]){
+ --portal-soft-shadow:0 5px 20px color-mix(in srgb,var(--theme-accent) 15%,transparent);
+ --portal-button-shadow:0 3px 10px color-mix(in srgb,var(--theme-accent) 12%,transparent);
+ --portal-hover-shadow:0 6px 16px color-mix(in srgb,var(--theme-accent) 20%,transparent);
+}
+/* Serif headings, including the titles of navigation cards. Keep reading text and math controls in the familiar sans-serif. */
+h1,h2,h3,h4,.blog-reading-page h2{
+ font-family:var(--portal-heading-font);
+ font-weight:700;
+ letter-spacing:0;
+}
+button.tile,button.english-mission,button.english-label,.so-card strong,.daily-lesson-button{
+ font-family:var(--portal-heading-font);
+ letter-spacing:0;
+}
+button.tile small,button.english-mission small,button.english-label small,.so-card small,.daily-lesson-button small,.math-question{
+ font-family:Lexend,system-ui,sans-serif;
+}
+/* Diffuse shadows replace previously hard, offset bars. Preserve borders and theme colors. */
+header,.panel,.horse,.portal-subject-nav,.blog-hero,.blog-paper,.blog-sidebar,.blog-reading,.blog-post,.blog-success,.blog-task,.theme-feature,.theme-shop-head,.ranch-stats>div,.ranch-item,.chess-board,.lesson-shrug{
+ box-shadow:var(--portal-soft-shadow)!important;
+}
+.ranch-scene canvas{box-shadow:var(--portal-soft-shadow)!important}
+/* Use an almost transparent vertical tint over each control's existing theme color.
+   Important background-image only (not the color): also covers inline and rainbow tile backgrounds.
+   Chessboard squares retain their unmodified board colors. */
+html body :is(button,input[type="button"],input[type="submit"],[role="button"]):not(.chess-cell),
+html #app :is(button,input[type="button"],input[type="submit"],[role="button"]):not(.chess-cell){
+ background-image:var(--portal-button-gradient)!important;
+ box-shadow:var(--portal-button-shadow)!important;
+}
+html:not([data-portal-theme]) .daily-lesson-button,html[data-portal-theme="original"] .daily-lesson-button{
+ background-color:#f5ecd7;
+}
+html body :is(button,input[type="button"],input[type="submit"],[role="button"]):not(.chess-cell):disabled,
+html body [role="button"][aria-disabled="true"],
+html #app :is(button,input[type="button"],input[type="submit"],[role="button"]):not(.chess-cell):disabled,
+html #app [role="button"][aria-disabled="true"]{
+ box-shadow:none!important;
+}
+@media(hover:hover) and (pointer:fine){
+ html body :is(button,input[type="button"],input[type="submit"],[role="button"]):not(.chess-cell):not(:disabled):not([aria-disabled="true"]):hover,
+ html #app :is(button,input[type="button"],input[type="submit"],[role="button"]):not(.chess-cell):not(:disabled):not([aria-disabled="true"]):hover{
+ box-shadow:var(--portal-hover-shadow)!important;
+ }
+ html body :is(button,input[type="button"],input[type="submit"],[role="button"]):not(.chess-cell):not(:disabled):not([aria-disabled="true"]):active,
+ html #app :is(button,input[type="button"],input[type="submit"],[role="button"]):not(.chess-cell):not(:disabled):not([aria-disabled="true"]):active{
+ box-shadow:var(--portal-press-shadow)!important;
+ }
+}
