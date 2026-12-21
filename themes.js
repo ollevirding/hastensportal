@@ -4,7 +4,7 @@
 const KEY='hastens-themes-v1';
 const themes=[
  // id, name, price, background, surface, soft/tiles, text, muted, accent, border, decorative secondary
- ['original','Original',0,'#f8f5ee','#fff9ed','#e7ddcc','#40382e','#70675b','#654c37','#d8cdbb','#dce8d5'],
+ ['original','Original',0,'#f6f8fc','#fffdf7','#e4effa','#254965','#526778','#315d83','#91b1ce','#fff1b8'],
  ['dark','Mörkt läge',0,'#171a22','#242833','#303744','#f0f3f8','#b9c3d2','#9fc0ed','#4b5565','#8796b3'],
  ['pastel','Pastell',5,'#faedf6','#fffaff','#e9dff5','#433650','#655670','#9a4c86','#dbc7e2','#bfe0df'],
  ['ocean','Havsbris',5,'#eaf6fa','#f8fdff','#d0eaf4','#183f57','#4b6577','#256d89','#a3cbd9','#83c8d2'],
