@@ -11,7 +11,7 @@ window.PORTAL_DAILY_LESSONS = {
   "Schack": null
 };
 
-// Lärarstyrd lista, avsnittsnummer (1–20). Lägg till nya nummer när Anna vill låsa upp fler.
-// Dagens lektion och listan uppdateras tillsammans när en ny Avatar-lektion planeras.
-window.PORTAL_ENGLISH_UNLOCKED_EPISODES = [7];
-window.portalEnglishEpisodeUnlocked = number => Number.isInteger(number) && number>=1 && number<=20 && Array.isArray(window.PORTAL_ENGLISH_UNLOCKED_EPISODES) && window.PORTAL_ENGLISH_UNLOCKED_EPISODES.includes(number);
+// Lärarstyrd progression: högsta upplåsta avsnittet, inklusive alla tidigare avsnitt.
+// Höj numret när klassen går vidare. Dagens lektion anger aktuellt avsnitt separat.
+window.PORTAL_ENGLISH_UNLOCKED_THROUGH = 7;
+window.portalEnglishEpisodeUnlocked = number => Number.isInteger(number) && number>=1 && number<=20 && Number.isInteger(window.PORTAL_ENGLISH_UNLOCKED_THROUGH) && number<=window.PORTAL_ENGLISH_UNLOCKED_THROUGH;
