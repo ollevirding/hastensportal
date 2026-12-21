@@ -43,9 +43,9 @@ html[data-portal-theme="dark"],html[data-portal-theme="neon"],html[data-portal-t
 
 /* Portal-wide hover feedback. Preserve each button's own theme and shape. */
 @media (hover: hover) and (pointer: fine){
-  :is(button,input[type="button"],input[type="submit"],[role="button"]):not(:disabled):not([aria-disabled="true"]):hover{filter:brightness(.80)}
+  :is(button,input[type="button"],input[type="submit"],[role="button"]):not(:disabled):not([aria-disabled="true"]):hover{filter:brightness(.96) saturate(1.12)}
   /* On nearly-black themes, a brighter surface is easier to distinguish. */
-  html:is([data-portal-theme="dark"],[data-portal-theme="neon"],[data-portal-theme="blue-neon"],[data-portal-theme="retro"],[data-portal-theme="night"],[data-portal-theme="halloween"],[data-portal-theme="galaxy"],[data-portal-theme="gold"]) :is(button,input[type="button"],input[type="submit"],[role="button"]):not(:disabled):not([aria-disabled="true"]):hover{filter:brightness(1.25)}
+  html:is([data-portal-theme="dark"],[data-portal-theme="neon"],[data-portal-theme="blue-neon"],[data-portal-theme="retro"],[data-portal-theme="night"],[data-portal-theme="halloween"],[data-portal-theme="galaxy"],[data-portal-theme="gold"]) :is(button,input[type="button"],input[type="submit"],[role="button"]):not(:disabled):not([aria-disabled="true"]):hover{filter:brightness(1.12) saturate(1.08)}
 }
 
 /* Subtle hover zoom; independent scale preserves existing lift animations. */
