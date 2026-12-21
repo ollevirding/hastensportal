@@ -230,15 +230,21 @@ html[data-portal-theme="original"] :is([data-subject="Engelska"],[data-destinati
 html[data-portal-theme="original"] :is([data-subject="NO"],[data-destination="NO"]){--subject-fill:#dcefd9;--subject-edge:#81a57e}
 html[data-portal-theme="original"] :is([data-subject="SO"],[data-destination="SO"]){--subject-fill:#e9ddf7;--subject-edge:#a58cc4}
 html[data-portal-theme="original"] :is([data-subject="Schack"],[data-destination="Schack"]){--subject-fill:#e8dfd7;--subject-edge:#998473}
-html[data-portal-theme="original"] [data-subject="Framsteg"]{--subject-fill:#f7f0db;--subject-edge:#a79a70}
+html[data-portal-theme="original"] [data-subject="Framsteg"]{--subject-fill:#ffdfbd;--subject-edge:#c28d5b}
 html[data-portal-theme="original"] #app .portal-home-grid>button.tile[data-subject]{
  background-color:var(--subject-fill)!important;
  border-color:var(--subject-edge)!important;
 }
 html[data-portal-theme="original"] #app .portal-home-grid>button.tile[data-subject="Schack"]{
  background-image:var(--portal-button-gradient),conic-gradient(rgba(99,76,53,.075) 25%,transparent 0 50%,rgba(99,76,53,.075) 0 75%,transparent 0)!important;
- background-size:100% 100%,56px 56px;
+ background-size:100% 100%,36px 36px;
 }
 html[data-portal-theme="original"] #portal-subject-nav button[data-destination]:not([data-destination="home"]):not([aria-current="location"]){
  background-color:var(--subject-fill);border-color:var(--subject-edge)!important;
+}
+
+html[data-portal-theme="original"] #app .portal-home-grid>button.tile[data-subject="Framsteg"]{
+ background-image:var(--portal-button-gradient),url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2282%22%20height%3D%2270%22%20viewBox%3D%220%200%2082%2070%22%3E%3Cg%20fill%3D%22%2397501f%22%20opacity%3D%22.10%22%3E%3Cpath%20d%3D%22M18%205l2.5%207.4%207.8.1-6.3%204.7%202.4%207.4-6.4-4.5-6.4%204.5%202.4-7.4-6.3-4.7%207.8-.1Z%22%20transform%3D%22rotate(-13%2018%2015)%22%2F%3E%3Cpath%20d%3D%22M62%2036l1.8%205.3%205.7.1-4.6%203.4%201.8%205.4-4.7-3.3-4.6%203.3%201.7-5.4-4.5-3.4%205.7-.1Z%22%20transform%3D%22rotate(16%2062%2043)%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")!important;
+ background-size:100% 100%,82px 70px;
+ background-repeat:no-repeat,repeat;
 }
