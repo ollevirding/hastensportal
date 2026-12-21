@@ -40,3 +40,10 @@ html[data-portal-theme="retro"] .panel,html[data-portal-theme="retro"] .tile,htm
 html[data-portal-theme="galaxy"] body,html[data-portal-theme="night"] body{background:radial-gradient(circle at 20% 5%,var(--theme-soft),transparent 44%),radial-gradient(circle at 90% 15%,var(--theme-border),transparent 40%),var(--theme-bg)}
 html[data-portal-theme="gold"] .panel,html[data-portal-theme="gold"] header,.theme-preview[data-preview-theme="gold"]{border:2px solid var(--theme-accent)}
 html[data-portal-theme="dark"],html[data-portal-theme="neon"],html[data-portal-theme="blue-neon"],html[data-portal-theme="retro"],html[data-portal-theme="night"],html[data-portal-theme="halloween"],html[data-portal-theme="galaxy"],html[data-portal-theme="gold"]{color-scheme:dark}
+
+/* Portal-wide hover feedback. Preserve each button's own theme and shape. */
+@media (hover: hover) and (pointer: fine){
+  :is(button,input[type="button"],input[type="submit"],[role="button"]):not(:disabled):not([aria-disabled="true"]):hover{filter:brightness(.80)}
+  /* On nearly-black themes, a brighter surface is easier to distinguish. */
+  html:is([data-portal-theme="dark"],[data-portal-theme="neon"],[data-portal-theme="blue-neon"],[data-portal-theme="retro"],[data-portal-theme="night"],[data-portal-theme="halloween"],[data-portal-theme="galaxy"],[data-portal-theme="gold"]) :is(button,input[type="button"],input[type="submit"],[role="button"]):not(:disabled):not([aria-disabled="true"]):hover{filter:brightness(1.25)}
+}
