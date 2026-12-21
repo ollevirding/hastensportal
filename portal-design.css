@@ -221,3 +221,24 @@ html[data-portal-theme="original"] .progress span{background:var(--theme-accent)
 html[data-portal-theme="original"] :is(.english-stop.episode-locked .english-node,.english-stop.episode-locked .english-label){background-color:#e8eaf0;color:#526778}
 
 html[data-portal-theme="original"]{--portal-soft-shadow:0 6px 18px rgba(37,73,101,.10),0 1px 5px rgba(37,73,101,.06);--portal-button-shadow:0 3px 9px rgba(37,73,101,.10);--portal-hover-shadow:0 6px 14px rgba(37,73,101,.13);--portal-press-shadow:0 1px 4px rgba(37,73,101,.12)}
+
+/* Stable, recognizable subject colors in Original, rather than a repeating palette.
+   Purchased themes still control their own colors. */
+html[data-portal-theme="original"] :is([data-subject="Matematik"],[data-destination="Matematik"]){--subject-fill:#deedfc;--subject-edge:#729bca}
+html[data-portal-theme="original"] :is([data-subject="Svenska"],[data-destination="Svenska"]){--subject-fill:#fff0b8;--subject-edge:#b49a51}
+html[data-portal-theme="original"] :is([data-subject="Engelska"],[data-destination="Engelska"]){--subject-fill:#f8dce9;--subject-edge:#bd84a1}
+html[data-portal-theme="original"] :is([data-subject="NO"],[data-destination="NO"]){--subject-fill:#dcefd9;--subject-edge:#81a57e}
+html[data-portal-theme="original"] :is([data-subject="SO"],[data-destination="SO"]){--subject-fill:#e9ddf7;--subject-edge:#a58cc4}
+html[data-portal-theme="original"] :is([data-subject="Schack"],[data-destination="Schack"]){--subject-fill:#e8dfd7;--subject-edge:#998473}
+html[data-portal-theme="original"] [data-subject="Framsteg"]{--subject-fill:#f7f0db;--subject-edge:#a79a70}
+html[data-portal-theme="original"] #app .portal-home-grid>button.tile[data-subject]{
+ background-color:var(--subject-fill)!important;
+ border-color:var(--subject-edge)!important;
+}
+html[data-portal-theme="original"] #app .portal-home-grid>button.tile[data-subject="Schack"]{
+ background-image:var(--portal-button-gradient),conic-gradient(rgba(99,76,53,.075) 25%,transparent 0 50%,rgba(99,76,53,.075) 0 75%,transparent 0)!important;
+ background-size:100% 100%,56px 56px;
+}
+html[data-portal-theme="original"] #portal-subject-nav button[data-destination]:not([data-destination="home"]):not([aria-current="location"]){
+ background-color:var(--subject-fill);border-color:var(--subject-edge)!important;
+}
